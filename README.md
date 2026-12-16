@@ -1,92 +1,112 @@
-# -SyriaTel-Customer-Churn-Project
+# 📞 SyriaTel Customer Churn Prediction
 
-![image](https://user-images.githubusercontent.com/116062465/218259787-663028fe-fecb-4461-a472-08971c85394f.png)
-)
+![Python](https://img.shields.io/badge/Python-272D78?style=flat-square&logo=python&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-272D78?style=flat-square&logo=scikitlearn&logoColor=white)
+![Random Forest](https://img.shields.io/badge/Random_Forest-3386C7?style=flat-square)
+![Classification](https://img.shields.io/badge/Classification-2EC4B6?style=flat-square)
 
+**3,333 telecom customers, 14.5% churn. Customers who call customer service four or more times churn at 52%, and international plan holders at 42%. A tuned Random Forest predicts churn with 96.7% accuracy.**
 
-## 1. INTRODUCTION
-Build a classifier to predict whether a customer will ("soon") stop doing business with SyriaTel, a telecommunications company
+![SyriaTel](https://user-images.githubusercontent.com/116062465/218259787-663028fe-fecb-4461-a472-08971c85394f.png)
 
-## 2. BUSINESS PROBLEM
-### The Problem statement
-Customer churn is one of the most important metrics for a growing business to evaluate as it is much less expensive to retain existing customers than it is to acquire new customers. Customers in the telecom industry can choose from a variety of service providers and actively switch from one to the next.The technical progress and the increasing number of operators has raised the level of competition. Companies are working hard to survive in this competitive market depending on multiple strategies. This becomes a problem, as Telecom companies usually incur huge costs to attract subscribers.Since it is costly to lose customers, the goal is to use this data to build a classifier that can predict which customers will stop dealing with them for another provider, and identify how the company can avoid the loss of those customers.
+---
 
+## 📌 Business Problem
 
-### Main Objective
-Due to the direct effect on the revenues of the companies, especially in the telecom field, SyriaTel is seeking to develop means to predict potential customers to churn using Machine learning Techniques
+Keeping a customer is far cheaper than winning a new one, and telecom customers can switch providers easily. SyriaTel wants to:
 
-## 3. NOTEBOOK STRUCTURE
-The notebook is [here](http://localhost:8888/notebooks/SyriaTel%20Customer%20Churn.ipynb#3.5.2.-Decision-Tree-Classifier)
-The python notebook is structured as follows:
-1. Data cleaning
-2. Exploratory Data Analysis
-3. Feature selection 
-4. Data Modelling and evaluation
+1. Predict which customers are likely to leave.
+2. Understand what drives churn.
+3. Act early to keep customers at risk.
 
-## 4. DATA UNDERSTANDING
-### The Data
-The data used in this project was downloaded from [Kaggle ](https://www.kaggle.com/datasets/becksddf/churn-in-telecoms-dataset) 
-and these are the features.
-- state                    
-- account length           
-- area code                 
-- phone number            
-- international plan       
-- voice mail plan          
-- number vmail messages    
-- total day minutes       
-- total day calls          
-- total day charge        
-- total eve minutes       
-- total eve calls           
-- total eve charge        
-- total night minutes     
-- total night calls        
-- total night charge      
-- total intl minutes      
-- total intl calls         
-- total intl charge       
-- customer service calls   
-- churn                     
-- Lastly, to validate this data reference was made to an article by [Database Marketing Institute](http://www.dbmarketing.com/telecom/churnreduction.html#:~:text=Annual%20churn%20rates%20for%20telecommunications,the%20way%20they%20are%20treated.)
+---
 
-### Data Preparation
-The data was read and then checked for anomalies, outliers, missing values and duplicates. This was to determine the next course of action that would ensure the data would be set for use. During this process, it was established that our dataset did not have duplicates nor missing values.However it had outliers.The outliers were kept because they were essential for training the model.
+## 📁 Data
 
+| Item | Detail |
+|:--|:--|
+| Source | [Churn in Telecoms dataset (Kaggle)](https://www.kaggle.com/datasets/becksddf/churn-in-telecoms-dataset) |
+| Customers | 3,333 |
+| Features | 20, covering account length, plans, call minutes, calls and charges by time of day, and customer service calls |
+| Target | Churn (483 customers, 14.5%) |
 
-### Exploratory Data Analysis
-By carrying out EDA on the cleaned data as seen in this notebook, various patterns were discovered.
-These are some of the questions that were answered:
-1.What is the total percentage of churn?  
-2..How much a client is charged for all phone call categories (international, evening, night, and day)?  
-3.What are the charges for day calls?  
-4.What is the relationship between customer service calls and customer churn?  
-5..Find out what attributes have the highest correlation with churn  
-6.Which customers are likely to churn
+No missing values or duplicates were found. Outliers were kept because they carry real customer behaviour.
 
+---
 
-![image](https://user-images.githubusercontent.com/116062465/218260430-b70bfe79-f299-412a-83bd-74c4538bc7d7.png)
-)
-![image](https://user-images.githubusercontent.com/116062465/218260606-e3b5427c-ac30-4744-8231-edb03d907402.png)
+## 🧠 Approach
 
-### Modeling
-test accuracy results before hyperparameter tuning
-![image](https://user-images.githubusercontent.com/116062465/218260778-9070c833-5924-4bd9-82d9-778446018927.png)
+1. **Data cleaning:** checked data types, missing values, duplicates and outliers.
+2. **Exploratory analysis:** churn by plan type, call usage, charges and customer service contact.
+3. **Feature preparation:** label-encoded the plan fields, dropped identifiers (phone number, state, area code) and account length, and scaled features.
+4. **Modelling:** compared five classifiers (Random Forest, Decision Tree, KNN, Logistic Regression and Naive Bayes), then tuned the strongest with randomised and grid search.
+5. **Evaluation:** accuracy, log loss and feature importance on a held-out test set.
 
+---
 
-## 5.CONCLUSIONS 
--Customers who called customer service more than 3 times tend to leave.  
--Customer who has international plan churn at a higher rate than the customer who has not.
+## 📊 Key Findings
 
-## 6.RECOMMENDATIONS
-- Improve the quality of the customer service by offering more training.
-- Customer service should follow-up with the customers who call 3 times and offer promotions or discounts like a free month.
-- Syriatel should revisit its international plan and adjust the pricing.
-- Syriatel should offer free voice mail plan for everyone.
+### Churn drivers
 
+| Customer group | Churn rate |
+|:--|--:|
+| All customers | 14.5% |
+| 4 or more customer service calls | **51.7%** (vs 11.3% for 3 or fewer) |
+| International plan | **42.4%** (vs 11.5% without) |
+| Over 250 day-time minutes | **47.0%** (vs 10.3% at 200 or fewer) |
+| Voice mail plan | 8.7% (vs 16.7% without) |
 
-## 7.REPOSITORY GUIDE
-- The data set used can be found [here](https://www.kaggle.com/datasets/becksddf/churn-in-telecoms-dataset)
-- The data report can be found [here](https://docs.google.com/document/d/1O5D6JFYrI-r6pv-e7zAtOJ6FaOYzyCF9HsA6f3iITfU/edit#)
-- The notebook can be found [here](http://localhost:8888/notebooks/SyriaTel%20Customer%20Churn.ipynb#3.5.2.-Decision-Tree-Classifier)
-- The Presentation Slides can be found [here](https://docs.google.com/presentation/d/1GbwvpXN6El28v2S36Ipdy0Vcbu_7y9_38WnSY-loi2w/edit#slide=id.gc6f9e470d_0_126)
+Customers who churn also pay more on average: $65.36 in total charges, against $58.45 for those who stay.
+
+### Model performance
+
+| Model | Test accuracy |
+|:--|--:|
+| **Random Forest (final, tuned)** | **96.7%** |
+| Decision Tree (tuned) | 92.2% |
+| KNN (k = 5) | 90.6% |
+| Naive Bayes | 87% |
+| Logistic Regression | 85% |
+| Baseline (predict no one churns) | 85.5% |
+
+The final Random Forest beats the baseline by more than 11 points, with a log loss of 0.34.
+
+---
+
+## 💡 Recommendations
+
+1. **Treat the third service call as an alarm.** Route customers with three or more calls to a retention team with a targeted offer, such as a free month.
+2. **Reprice the international plan.** Plan holders churn almost four times as often as everyone else, which points to poor value for money.
+3. **Reward heavy daytime users.** Customers with high day-time usage pay the most and churn the most, so loyalty pricing for them protects high-value revenue.
+4. **Promote the voice mail plan.** Customers with it churn at half the rate of those without.
+5. **Invest in customer service training** to fix problems on the first call.
+
+---
+
+## ⚠️ Limitations & Next Steps
+
+- With only 14.5% of customers churning, accuracy alone flatters the model. Next steps are to report recall and precision for churners and tune the decision threshold to the cost of a missed churner.
+- The dataset is a single snapshot, with no contract, tenure history or pricing change data.
+
+---
+
+## 📂 Repository Contents
+
+| File | Description |
+|:--|:--|
+| `SyriaTel Customer Churn.ipynb` | Full analysis and modelling notebook |
+| `bigml_59c28831336c6604c800002a.csv` | Dataset |
+| `SyriaTel Customer Churn Data Report.pdf` | Written data report |
+| `SyriaTel Customer Churn.pdf` | Presentation slides |
+
+---
+
+## 🛠️ Tools
+
+- **Python (Pandas, NumPy, Matplotlib, Seaborn)**
+- **Scikit-learn** for modelling and hyperparameter tuning
+- **Jupyter Notebook**
+
+---
+
+<sub>Part of Patience Anono's analytics portfolio. See more at [padataanalytics.com](https://www.padataanalytics.com) and [github.com/PatienceAnono](https://github.com/PatienceAnono).</sub>
